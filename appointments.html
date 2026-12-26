@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Appointments - Hospital Management System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body onload="requireLogin(); displayAppointments(); loadPatientsDropdown('patientId');">
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <span>Digital Hospital</span>
+          <span>CityCare <span class="accent">HMS</span></span>
+        </div>
+      </div>
+      <nav>
+        <a href="index.html">🏠 Dashboard</a>
+        <a href="patients.html">🧑‍⚕️ Patients</a>
+        <a href="appointments.html" class="active">📅 Appointments</a>
+        <a href="billing.html">💳 Billing</a>
+      </nav>
+      <div class="sidebar-footer">
+        CityCare Hospital • Appointment Scheduler
+      </div>
+    </aside>
+
+    <div>
+      <header class="topbar">
+        <div class="topbar-title">
+          Appointments
+          <span class="small">Create and manage doctor visits</span>
+        </div>
+        <div class="topbar-right">
+          <span class="user-role-pill">
+            <span id="currentRole">Role</span> • <span id="currentUser">User</span>
+          </span>
+          <div class="topbar-actions">
+            <button onclick="logoutUser()">Logout</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <div class="section-card">
+          <h2>Schedule Appointment</h2>
+          <p>Select a patient and assign them to a doctor with date & time.</p>
+          <form id="appointmentForm" onsubmit="event.preventDefault(); addAppointment();">
+            <select id="patientId" required></select>
+
+            <select id="doctor" required>
+              <option value="">Select Doctor</option>
+              <option value="Dr. Arjun Kumar (Cardiologist)">Dr. Arjun Kumar (Cardiologist)</option>
+              <option value="Dr. Meera Nair (Pediatrician)">Dr. Meera Nair (Pediatrician)</option>
+              <option value="Dr. Rohan Sharma (Orthopedic)">Dr. Rohan Sharma (Orthopedic)</option>
+              <option value="Dr. Priya Iyer (Dermatologist)">Dr. Priya Iyer (Dermatologist)</option>
+              <option value="Dr. Anil Patil (General Physician)">Dr. Anil Patil (General Physician)</option>
+            </select>
+
+            <input type="date" id="date" required>
+            <input type="time" id="time" required>
+            <button type="submit">Add Appointment</button>
+          </form>
+        </div>
+
+        <div class="section-card">
+          <h2>Appointments List</h2>
+          <div class="search-bar">
+            <input type="text" id="appointmentSearch" placeholder="Search by patient, doctor or ID..." oninput="searchAppointments()">
+          </div>
+          <table id="appointmentsTable"></table>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

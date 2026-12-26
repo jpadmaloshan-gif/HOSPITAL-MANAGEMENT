@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Patients - Hospital Management System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body onload="requireLogin(); displayPatients();">
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <span>Digital Hospital</span>
+          <span>CityCare <span class="accent">HMS</span></span>
+        </div>
+      </div>
+      <nav>
+        <a href="index.html">🏠 Dashboard</a>
+        <a href="patients.html" class="active">🧑‍⚕️ Patients</a>
+        <a href="appointments.html">📅 Appointments</a>
+        <a href="billing.html">💳 Billing</a>
+      </nav>
+      <div class="sidebar-footer">
+        CityCare Hospital • Patient Registry
+      </div>
+    </aside>
+
+    <div>
+      <header class="topbar">
+        <div class="topbar-title">
+          Patients
+          <span class="small">Add and view patient records</span>
+        </div>
+        <div class="topbar-right">
+          <span class="user-role-pill">
+            <span id="currentRole">Role</span> • <span id="currentUser">User</span>
+          </span>
+          <div class="topbar-actions">
+            <button onclick="logoutUser()">Logout</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <div class="section-card">
+          <h2>Add Patient</h2>
+          <p>Register a new patient into the hospital record system.</p>
+          <form id="patientForm" onsubmit="event.preventDefault(); addPatient();">
+            <input type="text" id="name" placeholder="Full Name" required>
+            <input type="number" id="age" placeholder="Age" required>
+            <select id="gender" required>
+              <option value="">Select Gender</option>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+              <option value="Other">Other</option>
+            </select>
+            <input type="text" id="contact" placeholder="Contact Number" required>
+            <button type="submit">Add Patient</button>
+          </form>
+        </div>
+
+        <div class="section-card">
+          <h2>Patient List</h2>
+          <div class="search-bar">
+            <input type="text" id="patientSearch" placeholder="Search by name, contact or ID..." oninput="searchPatients()">
+          </div>
+          <table id="patientsTable"></table>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

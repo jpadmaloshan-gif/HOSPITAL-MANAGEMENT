@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard - Hospital Management System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body onload="initDashboard()">
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <span>AK HOSPITAL</span>
+          <span>CityCare <span class="accent">"வாழு வாழவிடு"</span></span>
+        </div>
+      </div>
+      <nav>
+        <a href="index.html" class="active">🏠 Dashboard</a>
+        <a href="patients.html">🧑‍⚕️ Patients</a>
+        <a href="appointments.html">📅 Appointments</a>
+        <a href="billing.html">💳 Billing</a>
+      </nav>
+      <div class="sidebar-footer">
+        CityCare Hospital • Smart Management Interface
+      </div>
+    </aside>
+
+    <div>
+      <header class="topbar">
+        <div class="topbar-title">
+          Dashboard
+          <span class="small">Live snapshot of hospital activity</span>
+        </div>
+        <div class="topbar-right">
+          <span class="user-role-pill">
+            <span id="currentRole">Role</span> • <span id="currentUser">User</span>
+          </span>
+          <div class="topbar-actions">
+            <button onclick="logoutUser()">Logout</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <div class="section-card">
+          <h2>Overview</h2>
+          <p>Track number of registered patients, scheduled appointments and billing summary in real-time.</p>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="dashboard-card">
+            <h3>Total Patients</h3>
+            <p id="dashPatients">0</p>
+            <span>Registered in the system</span>
+          </div>
+          <div class="dashboard-card">
+            <h3>Total Appointments</h3>
+            <p id="dashAppointments">0</p>
+            <span>Scheduled visits</span>
+          </div>
+          <div class="dashboard-card">
+            <h3>Total Bills</h3>
+            <p id="dashBills">0</p>
+            <span>Invoices generated</span>
+          </div>
+          <div class="dashboard-card">
+            <h3>Total Revenue</h3>
+            <p>₹ <span id="dashAmount">0.00</span></p>
+            <span>Sum of all billing</span>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

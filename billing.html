@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Billing - Hospital Management System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body onload="requireLogin(); displayBills(); loadPatientsDropdown('billPatientId');">
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <span>Digital Hospital</span>
+          <span>CityCare <span class="accent">CityCare</span></span>
+        </div>
+      </div>
+      <nav>
+        <a href="index.html">🏠 Dashboard</a>
+        <a href="patients.html">🧑‍⚕️ Patients</a>
+        <a href="appointments.html">📅 Appointments</a>
+        <a href="billing.html" class="active">💳 Billing</a>
+      </nav>
+      <div class="sidebar-footer">
+        CityCare Hospital • Billing & Accounts
+      </div>
+    </aside>
+
+    <div>
+      <header class="topbar">
+        <div class="topbar-title">
+          Billing
+          <span class="small">Generate and print invoices</span>
+        </div>
+        <div class="topbar-right">
+          <span class="user-role-pill">
+            <span id="currentRole">Role</span> • <span id="currentUser">User</span>
+          </span>
+          <div class="topbar-actions">
+            <button onclick="logoutUser()">Logout</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <div class="section-card">
+          <h2>Add Bill</h2>
+          <p>Select a patient, choose the service, add optional notes and amount.</p>
+          <form id="billForm" onsubmit="event.preventDefault(); addBill();">
+            <select id="billPatientId" required></select>
+
+            <select id="services" required>
+              <option value="">Select Service</option>
+              <option value="OP Consultation">OP Consultation</option>
+              <option value="Specialist Consultation">Specialist Consultation</option>
+              <option value="Blood Test Panel">Blood Test Panel</option>
+              <option value="X-Ray Imaging">X-Ray Imaging</option>
+              <option value="MRI Scan">MRI Scan</option>
+              <option value="ECG Test">ECG Test</option>
+              <option value="Day Care Procedure">Day Care Procedure</option>
+            </select>
+
+            <textarea id="serviceNotes" placeholder="Notes (e.g., body part, additional details)"></textarea>
+
+            <input type="number" id="amount" placeholder="Amount (₹)" required>
+            <button type="submit">Add Bill</button>
+          </form>
+        </div>
+
+        <div class="section-card">
+          <h2>Billing List</h2>
+          <div class="search-bar">
+            <input type="text" id="billSearch" placeholder="Search by patient, service or ID..." oninput="searchBills()">
+          </div>
+          <table id="billsTable"></table>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
